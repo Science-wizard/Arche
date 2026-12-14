@@ -1310,3 +1310,37 @@ We want ARCHÉ to help people discover this extraordinary interconnected world.
 Welcome to ARCHÉ.
 
 *Where curiosity becomes architectural understanding.*
+
+---
+
+# IMPLEMENTATION — PHASE 1 + INTERACTIVE LABS (BUILT)
+
+The website is built and live in this repo (`docs/` build output for GitHub Pages from `main`).
+
+**Stack:** React + TypeScript + Vite + Tailwind CSS + Framer Motion + Lucide + Three.js (lazy-loaded).
+
+**Run locally:**
+
+```bash
+npm install
+npm run dev     # development server
+npm run build   # outputs to docs/
+```
+
+**What's inside**
+
+- **Grand Entrance (§4)** — full-screen parallax hero on a drifting drafting grid, drawing-sheet coordinates, scale bar & north arrow, Art/Science/Engineering pillars, Before→After transformation.
+- **Learning Universe (§5)** — Levels 00–11, each with objective, full topic map and 3 deep lessons taught in the 7-step sequence (§12: intuition → definition → visual → real building → technical → exercise → mastery check quiz with explanations). Completing lessons/quizzes persists in `localStorage`.
+- **Elements (§5 L03)** — searchable encyclopedia of all 21 elements: purpose, types, materials, classic mistake, example; bookmarkable.
+- **History (§5 L09)** — interactive timeline, World and India tracks in parallel.
+- **Materials (§5 L06)** — material board explorer with honest strength/durability/sustainability/affordability scores, advantages and warnings.
+- **Styles (§5 L10)** — 13 styles diagnosed by traits, philosophy and "what to look for".
+- **Software Laboratory (§6)** — 12 tools grouped (drafting, 3D, BIM, parametric, rendering, computational) with first exercises.
+- **Architect's Eye (§8)** — guided 10-question observation on 4 buildings, annotation reveal, answers saved to the Journey; plus 60-second analyses per landmark.
+- **Interactive Laboratory (§9)** — Geometry Explorer (solids, dimensions, volume), Structural Explorer (beam sag vs truss, compression/tension), Sunlight Simulator (time/orientation/chajja/shadow), Facade Designer (rhythm/symmetry/material with live crit), Floor Plan Designer (paint a 70 m² home, circulation check), Material Explorer, and a real-time **3D Building Explorer** (Three.js: floors slider, X-ray skin, auto-orbit).
+- **Design Studio (§7)** — 6 projects with briefs, constraints, tickable saved workflows and critic's criteria.
+- **Atlas (§5 L11)** — 15 landmarks dissected on one sheet each (architect, system, materials, geometry, the defining decision, significance) with search + India/World filter and saved landmarks.
+- **Journey (§11)** — dashboard: progress ring, streak, mastery ladder L1–L6, recommended next lesson, per-level progress, saved landmarks/bookmarks, studio progress, architect's notebook (journal).
+- **Blueprint Mode** — header toggle restyles the whole site as a cyanotype blueprint.
+
+*Educational models are labelled as such throughout; they are not substitutes for professional engineering or construction documents. Photography via Unsplash; landmark facts cross-checked against standard references (UNESCO, firms, museum documentation).*

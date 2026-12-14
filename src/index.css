@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html { scroll-behavior: smooth; }
+body { background: #101110; color: #E9E4DA; font-family: Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+::selection { background: #B86F50; color: #F5F3ED; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #101110; }
+::-webkit-scrollbar-thumb { background: #343632; border: 2px solid #101110; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #B86F50; }
+
+:focus-visible { outline: 2px solid #B86F50; outline-offset: 3px; }
+
+/* drafting grid */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(233,228,218,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233,228,218,0.045) 1px, transparent 1px),
+    linear-gradient(rgba(233,228,218,0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233,228,218,0.09) 1px, transparent 1px);
+  background-size: 28px 28px, 28px 28px, 140px 140px, 140px 140px;
+}
+.grid-bg-fine {
+  background-image:
+    linear-gradient(rgba(233,228,218,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(233,228,218,0.05) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+.dot-bg {
+  background-image: radial-gradient(rgba(233,228,218,0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* corner ticks like a drawing sheet */
+.sheet { position: relative; }
+.sheet::before, .sheet::after {
+  content: ""; position: absolute; width: 22px; height: 22px; pointer-events: none; opacity: .7;
+}
+.sheet::before { top: 10px; left: 10px; border-top: 1px solid #A88D68; border-left: 1px solid #A88D68; }
+.sheet::after { bottom: 10px; right: 10px; border-bottom: 1px solid #A88D68; border-right: 1px solid #A88D68; }
+
+.hatch { background-image: repeating-linear-gradient(45deg, rgba(233,228,218,0.07) 0 1px, transparent 1px 9px); }
+
+input[type="range"] { -webkit-appearance: none; appearance: none; height: 2px; background: linear-gradient(90deg,#B86F50 var(--fill,50%), #343632 var(--fill,50%)); border-radius: 2px; cursor: pointer; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%; background: #E9E4DA; border: 3px solid #B86F50; cursor: grab; }
+input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #E9E4DA; border: 3px solid #B86F50; cursor: grab; }
+
+@keyframes drift { from { background-position: 0 0, 0 0; } to { background-position: 140px 70px, 70px 140px; } }
+.animate-drift { animation: drift 24s linear infinite; }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 46s linear infinite; }
+@keyframes pulseLine { 0%,100% { opacity: .25; } 50% { opacity: .9; } }
+.animate-pulse-line { animation: pulseLine 3.2s ease-in-out infinite; }
+
+.img-tone { filter: saturate(.82) contrast(1.06) brightness(.92); }
+
+/* ---------- BLUEPRINT MODE ---------- */
+.blueprint-mode { background: #17406e !important; }
+.blueprint-mode .bg-obsidian, .blueprint-mode .bg-charcoal, .blueprint-mode .bg-panel { background-color: #17406e !important; }
+.blueprint-mode .bg-graphite { background-color: #1d4e82 !important; }
+.blueprint-mode .text-obsidian { color: #17406e !important; }
+.blueprint-mode .img-tone { filter: grayscale(1) contrast(1.2) brightness(1.15) sepia(.4) hue-rotate(175deg) saturate(2.2); }
+.blueprint-mode .grid-bg, .blueprint-mode .grid-bg-fine {
+  background-image:
+    linear-gradient(rgba(255,255,255,0.10) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.10) 1px, transparent 1px);
+}
+.blueprint-mode .border-line, .blueprint-mode .border-stone\/15, .blueprint-mode .border-stone\/10 { border-color: rgba(255,255,255,0.35) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
